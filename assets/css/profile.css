@@ -1,0 +1,365 @@
+
+.contract_info{
+    font-size: 14px;
+}
+.insurance-info-right{
+    font-size: 14px;
+    float: right;
+}
+.insurance_table{
+    font-size: 15px;
+    font-weight: 500;
+}
+.insurance_table_right{
+    font-size: 15px;
+    font-weight: 500;
+    float: right;
+}
+.publib-insurance-title{
+    background-color: #0000001c;
+}
+.hr-table-insurance{
+border: 0;
+border-top: 1px solid #25212147;
+margin: auto;
+
+}
+.table>thead>tr>th.tb_border, .table>tbody>tr>td.tb_border{
+border-top: 1px solid #74726a !important;
+border-right: 1px solid #74726a !important;
+border-left: 1px solid #74726a !important;
+border-bottom: 1px solid #74726a !important;
+}
+
+input[readonly], textarea[readonly] {
+    background-color: whitesmoke !important;
+    color: gray !important;
+    opacity: 1;
+    pointer-events: none;
+}
+
+button[readonly] {
+    pointer-events: none;
+    background-color: lightgray;
+    border-color: lightgray;
+    color: white;
+    opacity: 1;
+}
+
+input[readonly], textarea[readonly] {
+    cursor: not-allowed;  
+}
+
+.bootstrap-select.disabled .dropdown-toggle  {
+    color: black !important;
+    background-color: whitesmoke !important;
+}
+
+.override-checkbox-label::before,
+.override-checkbox-label::after {
+    left: auto !important;
+}
+
+/* checkbox slider start */
+
+.toggle-container {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background-color: #6B7280;
+    border-radius: 9999px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.15); /* Subtle shadow for the switch itself */
+    transition: box-shadow 0.2s ease;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: #F3F4F6;
+    border: 1px solid #4B5563;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+
+.toggle-input:checked + .toggle-switch, .onoffswitch-checkbox:checked+.onoffswitch-label{
+    background-color: rgb(234 88 12);
+}
+
+.onoffswitch-checkbox:checked+.onoffswitch-label, .onoffswitch-checkbox:checked+.onoffswitch-label:before {
+    border-color: rgb(234 88 12);
+}
+
+.toggle-input:checked + .toggle-switch::after {
+    transform: translateX(100%);
+    border-color: #F3F4F6; 
+}
+
+.toggle-input:focus + .toggle-switch {
+    outline: none;
+    box-shadow: 0 4px 8px rgba(217, 119, 6, 0.4); /* Shadow replaces the focus ring */
+    transition: box-shadow 0.2s ease;
+}
+
+.toggle-label {
+    margin-left: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+
+/* Hide the ::before and ::after pseudo-elements in .checkbox label and other */
+label.toggle-container::before,
+label[for="is_not_staff"]::before,
+label[for="current_address_is_home_address"]::before,
+.toggle-section > .checkbox label::before,
+.toggle-section > .checkbox label::after {
+    display: none !important; 
+}
+
+.toggle-section > .checkbox,
+.hrm-form-section-container > .row > .checkbox,
+.is-not-staff > .checkbox {
+    padding: 0;
+}
+
+/* checkbox slider end */
+
+.panel-body.tw-px-6.tw-mx-auto.tw-max-w-5xl {
+    background: #f3f4f6;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
+/* Active tab styling */
+ul[role="tablist"] > li.active {
+    background-color: #ffffff;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+}
+ul[role="tablist"] > li.active a {
+    color: #000000;
+    transition: color 0.3s ease;
+}
+
+ul[role="tablist"] > li a {
+    color: #71717A; 
+    transition: color 0.3s ease
+}
+
+ul[role="tablist"] > li a:hover {
+    color: #000000;
+    transition: color 0.3s ease;
+}
+
+ul[role="tablist"] {
+    background: #f3f4f6;
+}
+
+.toggle-section {
+    padding: 1.5rem;
+    position: relative;
+}
+
+
+.btn.add_more_attachments_file {
+    border: 1px solid #f3f4f6;
+    background: #e1e1e2;
+    color: #000000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn.btn-info, .paginate_button.active > a {
+    border: 1px solid #f3f4f6 !important;
+    background-color: rgb(249 115 22)!important;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.btn.btn-info:hover, .paginate_button.active:hover > a {
+    border: 1px solid #f3f4f6;
+    background-color: rgb(234 88 12);
+}
+
+
+
+.btn.btn-info:focus,
+.btn.btn-info:focus-visible {
+    box-shadow: none;
+    outline: none;
+}
+
+/* section toggle start */
+.section-toggle-button {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.section-toggle-button h4 {
+    margin-right: 10px; /* Space between title and icon */
+}
+
+.section-toggle-content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+    padding: 0 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    backdrop-filter: blur(4px);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Medium shadow (similar to shadow-md) */
+}
+
+ .section-toggle-overflow-visible { /* used in sectionOverflowToggle() */
+    overflow: visible; 
+}
+
+.section-toggle-content.open {
+    transition: max-height 0.3s ease-in-out;
+    padding: 10px;
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease-in-out;
+    width: 20px;
+    height: 20px;
+}
+
+.section-toggle-content.open + .toggle-icon {
+    transform: rotate(180deg);
+}
+/* section toggle end */
+
+.skill-section, 
+.family-section,
+.projects-section,
+.references-section,
+.formal-education-section,
+.hrm-form-section-container,
+.emergency-contacts-section,
+.working-experience-section,
+.language-competence-section,
+.non-formal-education-section,
+.professional-references-section,
+.workplace-section
+{
+    padding: 16px; 
+    border-radius:4px; 
+    margin-bottom:12px;
+    width: 100%;
+}
+
+div.panel-heading.onboarding {
+    background: #f3f4f6 !important;
+}
+
+/* insurance display */
+
+.insurance-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.insurance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.insurance-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.insurance-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.insurance-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.insurance-content {
+    flex-grow: 1;
+}
+
+.insurance-type {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.insurance-number {
+    font-size: 16px;
+    color: #666;
+    background-color: #f0f0f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.bpjs-kesehatan .insurance-icon {
+    background-color: #FFEEE6;
+    color: #FF6B35;
+}
+
+.bpjs-ketenagakerjaan .insurance-icon {
+    background-color: #E6F3FF;
+    color: #3581FF;
+}
+
+.jaminan-pensiun .insurance-icon {
+    background-color: #E6FFF0;
+    color: #35FF8F;
+}
+
+.private-insurance .insurance-icon {
+    background-color: #F2E6FF;
+    color: #9135FF;
+}
+
+@media (max-width: 768px) {
+    .insurance-grid {
+        grid-template-columns: 1fr;
+    }
+}

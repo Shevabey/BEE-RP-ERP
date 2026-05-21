@@ -1,0 +1,84 @@
+.build_template:
+  artifacts:
+    paths:
+      - .env
+  before_script:     
+    - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $DOCKER_REGISTRY
+  script:
+    - echo "$ENV" >> .env
+    - docker build -t $CI_REGISTRY/$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -f Dockerfile .
+    - docker push $CI_REGISTRY/$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+.deploy_template:
+  image: kroniak/ssh-client:3.9
+  stage: deploy
+  before_script:
+    - eval $(ssh-agent -s)
+    - echo "$CD_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - echo "$ENV" >> .env
+    - echo "$TARGET_SERVER"
+    - envsubst < docker-compose.tmpl > docker-compose.yml
+    - scp -o StrictHostKeyChecking=no -r docker-compose.yml "$TARGET_SERVER":"$TARGET_PATH"
+    - ssh -tt -oStrictHostKeyChecking=no "$TARGET_SERVER" "cd "$TARGET_PATH";
+        docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY;
+        docker compose up -d"
+
+stages:
+  - build
+  - deploy
+
+# build-staging:
+#   extends: .build_template
+#   only:
+#     - main
+#   stage: build
+#   environment: staging
+#
+# deploy-staging:
+#   extends: .deploy_template
+#   only:
+#     - main
+#   environment: staging
+#   stage: deploy
+#
+build-dev:
+  extends: .build_template
+  only:
+    - dev
+  stage: build
+  environment: dev
+  tags:
+    - onpremise
+
+deploy-dev:
+  extends: .deploy_template
+  only:
+    - dev
+  environment: dev
+  stage: deploy
+  tags:
+    - onpremise
+
+
+
+build-prod:
+  extends: .build_template
+  only:
+    - production
+  stage: build
+  environment: production
+  tags:
+    - onpremise
+
+deploy-prod:
+  extends: .deploy_template
+  only:
+    - production
+  environment: production
+  stage: deploy
+  tags:
+    - onpremise

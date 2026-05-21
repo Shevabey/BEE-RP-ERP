@@ -1,0 +1,6 @@
+note.md
+# Ignore the logs directory
+application/logs/
+application/config/app-config.php
+node_modules
+docker-compose.tmpl

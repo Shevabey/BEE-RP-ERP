@@ -1,0 +1,11 @@
+stages:
+  - deploy
+
+deploy_production:
+  stage: deploy
+  script:
+    - apt-get update -qy
+    - apt-get install -y sshpass
+    - sshpass -p $SSH_PASSWORD ssh -o StrictHostKeyChecking=no $SSH_USERNAME@$SERVER_IP "cd /path/to/your/app && git fetch && git checkout main && git pull"
+  only:
+    - main
